@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete HTML Guide for Beginners - Learn everything you need to know about HTML">
+    <title>Complete HTML Guide for Beginners</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #2c3e50;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            display: block;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background: #34495e;
+        }
+
+        main {
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin: 20px 0 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        pre code {
+            background: transparent;
+            color: #f8f8f2;
+            padding: 0;
+        }
+
+        .example-box {
+            background: #f9f9f9;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .example-box h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .demo {
+            background: white;
+            border: 2px dashed #ccc;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            main {
+                padding: 20px 15px;
+            }
+
+            pre {
+                font-size: 0.9em;
+            }
+        }
+
+        .interactive-demo {
+            margin: 20px 0;
+        }
+
+        .interactive-demo input,
+        .interactive-demo textarea,
+        .interactive-demo select,
+        .interactive-demo button {
+            margin: 5px 0;
+            padding: 8px;
+            font-size: 1em;
+        }
+
+        .color-box {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            margin: 5px;
+            border: 2px solid #333;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Complete HTML Guide for Beginners</h1>
+            <p>Everything you need to know to start your web development journey</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#basics">Basics</a></li>
+                <li><a href="#text">Text Elements</a></li>
+                <li><a href="#lists">Lists</a></li>
+                <li><a href="#links">Links</a></li>
+                <li><a href="#images">Images</a></li>
+                <li><a href="#tables">Tables</a></li>
+                <li><a href="#forms">Forms</a></li>
+                <li><a href="#semantic">Semantic HTML</a></li>
+                <li><a href="#media">Media</a></li>
+                <li><a href="#advanced">Advanced</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- INTRODUCTION -->
+            <section id="intro">
+                <h2>📚 1. Introduction to HTML</h2>
+                
+                <h3>What is HTML?</h3>
+                <p>HTML (HyperText Markup Language) is the standard markup language for creating web pages. It's not a programming language but a markup language that defines the structure and content of web pages using a system of tags and elements.</p>
+
+                <div class="note">
+                    <strong>💡 Key Point:</strong> HTML provides the skeleton/structure of a webpage, while CSS adds styling and JavaScript adds interactivity.
+                </div>
+
+                <h3>Why Learn HTML?</h3>
+                <ul>
+                    <li>Foundation for all web development</li>
+                    <li>Required for frameworks like React, Vue, Angular</li>
+                    <li>Easy to learn and immediately useful</li>
+                    <li>Essential for SEO and accessibility</li>
+                    <li>Works everywhere - browsers, mobile apps, email</li>
+                </ul>
+
+                <h3>How HTML Works</h3>
+                <p>HTML uses tags (enclosed in angle brackets) to define elements. Browsers read HTML files and render them as visual web pages.</p>
+
+                <pre><code>&lt;tagname&gt;Content goes here&lt;/tagname&gt;</code></pre>
+            </section>
+
+            <!-- BASICS -->
+            <section id="basics">
+                <h2>🎯 2. HTML Basics</h2>
+
+                <h3>HTML Document Structure</h3>
+                <p>Every HTML document follows a basic structure:</p>
+
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Your content goes here --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                <h4>Breaking it down:</h4>
+                <ul>
+                    <li><code>&lt;!DOCTYPE html&gt;</code> - Declares this is an HTML5 document</li>
+                    <li><code>&lt;html&gt;</code> - Root element of the page</li>
+                    <li><code>&lt;head&gt;</code> - Contains metadata (not visible on page)</li>
+                    <li><code>&lt;meta&gt;</code> - Provides information about the HTML document</li>
+                    <li><code>&lt;title&gt;</code> - Sets the page title (shows in browser tab)</li>
+                    <li><code>&lt;body&gt;</code> - Contains all visible content</li>
+                </ul>
+
+                <h3>HTML Tags and Elements</h3>
+                
+                <h4>Opening and Closing Tags</h4>
+                <pre><code>&lt;p&gt;This is a paragraph&lt;/p&gt;</code></pre>
+
+                <h4>Self-Closing Tags (No closing tag needed)</h4>
+                <pre><code>&lt;img src="image.jpg" alt="Description"&gt;
+&lt;br&gt;
+&lt;hr&gt;
+&lt;input type="text"&gt;</code></pre>
+
+                <h4>Nested Elements</h4>
+                <pre><code>&lt;div&gt;
+    &lt;p&gt;This paragraph is &lt;strong&gt;nested&lt;/strong&gt; inside a div&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+                <h3>HTML Attributes</h3>
+                <p>Attributes provide additional information about elements. They're placed in the opening tag.</p>
+
+                <pre><code>&lt;element attribute="value"&gt;Content&lt;/element&gt;
+
+&lt;!-- Examples: --&gt;
+&lt;img src="photo.jpg" alt="A beautiful sunset"&gt;
+&lt;a href="https://example.com" target="_blank"&gt;Link&lt;/a&gt;
+&lt;p class="highlight" id="intro"&gt;Text&lt;/p&gt;</code></pre>
+
+                <h4>Common Global Attributes (work on any element):</h4>
+                <ul>
+                    <li><code>class</code> - Assigns CSS classes</li>
+                    <li><code>id</code> - Unique identifier for the element</li>
+                    <li><code>style</code> - Inline CSS styling</li>
+                    <li><code>title</code> - Tooltip text on hover</li>
+                    <li><code>data-*</code> - Custom data attributes</li>
+                </ul>
+
+                <h3>Comments in HTML</h3>
+                <pre><code>&lt;!-- This is a comment and won't be displayed --&gt;
+
+&lt;!-- 
+Multi-line comments
+can span multiple lines
+like this
+--&gt;</code></pre>
+            </section>
+
+            <!-- TEXT ELEMENTS -->
+            <section id="text">
+                <h2>📝 3. Text Elements</h2>
+
+                <h3>Headings</h3>
+                <p>HTML has 6 levels of headings, from <code>&lt;h1&gt;</code> (most important) to <code>&lt;h6&gt;</code> (least important).</p>
+
+                <div class="example-box">
+                    <h4>Example:</h4>
+                    <pre><code>&lt;h1&gt;Main Heading&lt;/h1&gt;
+&lt;h2&gt;Subheading&lt;/h2&gt;
+&lt;h3&gt;Sub-subheading&lt;/h3&gt;
+&lt;h4&gt;Level 4 Heading&lt;/h4&gt;
+&lt;h5&gt;Level 5 Heading&lt;/h5&gt;
+&lt;h6&gt;Level 6 Heading&lt;/h6&gt;</code></pre>
+                    <div class="demo">
+                        <h1>Main Heading</h1>
+                        <h2>Subheading</h2>
+                        <h3>Sub-subheading</h3>
+                        <h4>Level 4 Heading</h4>
+                        <h5>Level 5 Heading</h5>
+                        <h6>Level 6 Heading</h6>
+                    </div>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Best Practice:</strong> Use only one <code>&lt;h1&gt;</code> per page (for the main title) and maintain a logical hierarchy.
+                </div>
+
+                <h3>Paragraphs</h3>
+                <pre><code>&lt;p&gt;This is a paragraph of text.&lt;/p&gt;
+&lt;p&gt;This is another paragraph.&lt;/p&gt;</code></pre>
+
+                <h3>Text Formatting Elements</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Purpose</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;strong&gt;</code></td>
+                            <td>Important text (bold)</td>
+                            <td><strong>Bold text</strong></td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;em&gt;</code></td>
+                            <td>Emphasized text (italic)</td>
+                            <td><em>Italic text</em></td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;mark&gt;</code></td>
+                            <td>Highlighted text</td>
+                            <td><mark>Highlighted</mark></td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;small&gt;</code></td>
+                            <td>Smaller text</td>
+                            <td><small>Small text</small></td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;del&gt;</code></td>
+                            <td>Deleted text</td>
+                            <td><del>Deleted</del></td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;ins&gt;</code></td>
+                            <td>Inserted text</td>
+                            <td><ins>Inserted</ins></td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;sub&gt;</code></td>
+                            <td>Subscript</td>
+                            <td>H<sub>2</sub>O</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;sup&gt;</code></td>
+                            <td>Superscript</td>
+                            <td>X<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;code&gt;</code></td>
+                            <td>Code snippet</td>
+                            <td><code>console.log()</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;kbd&gt;</code></td>
+                            <td>Keyboard input</td>
+                            <td><kbd>Ctrl</kbd> + <kbd>C</kbd></td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;abbr&gt;</code></td>
+                            <td>Abbreviation</td>
+                            <td><abbr title="HyperText Markup Language">HTML</abbr></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Line Breaks and Horizontal Rules</h3>
+                <pre><code>&lt;p&gt;First line&lt;br&gt;Second line&lt;/p&gt;
+
+&lt;p&gt;Section one&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Section two&lt;/p&gt;</code></pre>
+
+                <h3>Quotations</h3>
+                <pre><code>&lt;blockquote&gt;
+    This is a long quotation that will be indented.
+&lt;/blockquote&gt;
+
+&lt;p&gt;He said, &lt;q&gt;This is a short inline quote.&lt;/q&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;cite&gt;The Great Gatsby&lt;/cite&gt; by F. Scott Fitzgerald&lt;/p&gt;</code></pre>
+
+                <div class="example-box">
+                    <h4>Demo:</h4>
+                    <div class="demo">
+                        <blockquote>This is a long quotation that will be indented.</blockquote>
+                        <p>He said, <q>This is a short inline quote.</q></p>
+                        <p><cite>The Great Gatsby</cite> by F. Scott Fitzgerald</p>
+                    </div>
+                </div>
+
+                <h3>Preformatted Text</h3>
+                <p>The <code>&lt;pre&gt;</code> tag preserves spaces and line breaks:</p>
+                <pre><code>&lt;pre&gt;
+    This    text    preserves
+    spaces  and     line
+    breaks  exactly as written.
+&lt;/pre&gt;</code></pre>
+            </section>
+
+            <!-- LISTS -->
+            <section id="lists">
+                <h2>📋 4. Lists</h2>
+
+                <h3>Unordered Lists (Bullet Points)</h3>
+                <pre><code>&lt;ul&gt;
+    &lt;li&gt;First item&lt;/li&gt;
+    &lt;li&gt;Second item&lt;/li&gt;
+    &lt;li&gt;Third item&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+                <div class="demo">
+                    <ul>
+                        <li>First item</li>
+                        <li>Second item</li>
+                        <li>Third item</li>
+                    </ul>
+                </div>
+
+                <h3>Ordered Lists (Numbered)</h3>
+                <pre><code>&lt;ol&gt;
+    &lt;li&gt;First step&lt;/li&gt;
+    &lt;li&gt;Second step&lt;/li&gt;
+    &lt;li&gt;Third step&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+                <div class="demo">
+                    <ol>
+                        <li>First step</li>
+                        <li>Second step</li>
+                        <li>Third step</li>
+                    </ol>
+                </div>
+
+                <h4>Ordered List Attributes:</h4>
+                <pre><code>&lt;ol type="A"&gt;  &lt;!-- A, B, C... --&gt;
+&lt;ol type="a"&gt;  &lt;!-- a, b, c... --&gt;
+&lt;ol type="I"&gt;  &lt;!-- I, II, III... --&gt;
+&lt;ol type="i"&gt;  &lt;!-- i, ii, iii... --&gt;
+&lt;ol start="5"&gt; &lt;!-- Start from 5 --&gt;
+&lt;ol reversed&gt;  &lt;!-- Count backwards --&gt;</code></pre>
+
+                <h3>Description Lists</h3>
+                <pre><code>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+    
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+                <div class="demo">
+                    <dl>
+                        <dt>HTML</dt>
+                        <dd>HyperText Markup Language</dd>
+                        <dt>CSS</dt>
+                        <dd>Cascading Style Sheets</dd>
+                    </dl>
+                </div>
+
+                <h3>Nested Lists</h3>
+                <pre><code>&lt;ul&gt;
+    &lt;li&gt;Fruits
+        &lt;ul&gt;
+            &lt;li&gt;Apples&lt;/li&gt;
+            &lt;li&gt;Oranges&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Vegetables
+        &lt;ul&gt;
+            &lt;li&gt;Carrots&lt;/li&gt;
+            &lt;li&gt;Broccoli&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            </section>
+
+            <!-- LINKS -->
+            <section id="links">
+                <h2>🔗 5. Links and Navigation</h2>
+
+                <h3>Basic Link (Anchor Tag)</h3>
+                <pre><code>&lt;a href="https://example.com"&gt;Visit Example&lt;/a&gt;</code></pre>
+
+                <h3>Link Attributes</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Attribute</th>
+                            <th>Purpose</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>href</code></td>
+                            <td>URL destination</td>
+                            <td><code>href="page.html"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>target</code></td>
+                            <td>Where to open link</td>
+                            <td><code>target="_blank"</code> (new tab)</td>
+                        </tr>
+                        <tr>
+                            <td><code>title</code></td>
+                            <td>Tooltip text</td>
+                            <td><code>title="Click here"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>download</code></td>
+                            <td>Download file instead</td>
+                            <td><code>download="filename.pdf"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>rel</code></td>
+                            <td>Relationship to target</td>
+                            <td><code>rel="noopener noreferrer"</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Types of Links</h3>
+
+                <h4>External Links</h4>
+                <pre><code>&lt;a href="https://google.com" target="_blank" rel="noopener"&gt;
+    Go to Google
+&lt;/a&gt;</code></pre>
+
+                <h4>Internal Links (Same Website)</h4>
+                <pre><code>&lt;a href="about.html"&gt;About Page&lt;/a&gt;
+&lt;a href="/contact.html"&gt;Contact&lt;/a&gt;
+&lt;a href="../index.html"&gt;Home&lt;/a&gt;</code></pre>
+
+                <h4>Anchor Links (Same Page)</h4>
+                <pre><code>&lt;a href="#section1"&gt;Jump to Section 1&lt;/a&gt;
+
+&lt;h2 id="section1"&gt;Section 1&lt;/h2&gt;</code></pre>
+
+                <h4>Email Links</h4>
+                <pre><code>&lt;a href="mailto:someone@example.com"&gt;Send Email&lt;/a&gt;
+&lt;a href="mailto:test@example.com?subject=Hello&body=Message"&gt;
+    Email with Subject
+&lt;/a&gt;</code></pre>
+
+                <h4>Phone Links</h4>
+                <pre><code>&lt;a href="tel:+1234567890"&gt;Call Us&lt;/a&gt;</code></pre>
+
+                <h4>Download Links</h4>
+                <pre><code>&lt;a href="document.pdf" download&gt;Download PDF&lt;/a&gt;</code></pre>
+
+                <div class="warning">
+                    <strong>⚠️ Security:</strong> Always use <code>rel="noopener noreferrer"</code> with <code>target="_blank"</code> to prevent security vulnerabilities.
+                </div>
+            </section>
+
+            <!-- IMAGES -->
+            <section id="images">
+                <h2>🖼️ 6. Images and Graphics</h2>
+
+                <h3>Basic Image Tag</h3>
+                <pre><code>&lt;img src="image.jpg" alt="Description of image"&gt;</code></pre>
+
+                <h3>Essential Image Attributes</h3>
+                <ul>
+                    <li><code>src</code> - Path to the image (required)</li>
+                    <li><code>alt</code> - Alternative text for accessibility (required)</li>
+                    <li><code>width</code> - Image width in pixels</li>
+                    <li><code>height</code> - Image height in pixels</li>
+                    <li><code>title</code> - Tooltip on hover</li>
+                    <li><code>loading</code> - Lazy loading: <code>lazy</code> or <code>eager</code></li>
+                </ul>
+
+                <h3>Image Examples</h3>
+                <pre><code>&lt;!-- Basic image --&gt;
+&lt;img src="photo.jpg" alt="A beautiful sunset"&gt;
+
+&lt;!-- Image with size --&gt;
+&lt;img src="logo.png" alt="Company Logo" width="200" height="100"&gt;
+
+&lt;!-- Lazy loading image --&gt;
+&lt;img src="large-image.jpg" alt="Description" loading="lazy"&gt;
+
+&lt;!-- Image as a link --&gt;
+&lt;a href="page.html"&gt;
+    &lt;img src="button.png" alt="Click here"&gt;
+&lt;/a&gt;</code></pre>
+
+                <h3>Responsive Images</h3>
+                <pre><code>&lt;!-- Using srcset for different screen sizes --&gt;
+&lt;img src="image-400.jpg" 
+     srcset="image-400.jpg 400w,
+             image-800.jpg 800w,
+             image-1200.jpg 1200w"
+     sizes="(max-width: 600px) 400px,
+            (max-width: 1200px) 800px,
+            1200px"
+     alt="Responsive image"&gt;</code></pre>
+
+                <h3>Picture Element (Modern Approach)</h3>
+                <pre><code>&lt;picture&gt;
+    &lt;source media="(min-width: 800px)" srcset="large.jpg"&gt;
+    &lt;source media="(min-width: 400px)" srcset="medium.jpg"&gt;
+    &lt;img src="small.jpg" alt="Description"&gt;
+&lt;/picture&gt;</code></pre>
+
+                <h3>Figure and Figcaption</h3>
+                <pre><code>&lt;figure&gt;
+    &lt;img src="diagram.png" alt="System Architecture"&gt;
+    &lt;figcaption&gt;Figure 1: System Architecture Diagram&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+                <h3>SVG (Scalable Vector Graphics)</h3>
+                <pre><code>&lt;!-- Inline SVG --&gt;
+&lt;svg width="100" height="100"&gt;
+    &lt;circle cx="50" cy="50" r="40" fill="blue" /&gt;
+&lt;/svg&gt;
+
+&lt;!-- External SVG --&gt;
+&lt;img src="icon.svg" alt="Icon"&gt;</code></pre>
+
+                <div class="tip">
+                    <strong>💡 Best Practice:</strong> Always provide meaningful <code>alt</code> text for accessibility. For decorative images, use <code>alt=""</code>.
+                </div>
+            </section>
+
+            <!-- TABLES -->
+            <section id="tables">
+                <h2>📊 7. Tables</h2>
+
+                <h3>Basic Table Structure</h3>
+                <pre><code>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Header 1&lt;/th&gt;
+            &lt;th&gt;Header 2&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Data 1&lt;/td&gt;
+            &lt;td&gt;Data 2&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+                <h3>Table Elements</h3>
+                <ul>
+                    <li><code>&lt;table&gt;</code> - Defines the table</li>
+                    <li><code>&lt;thead&gt;</code> - Table header section</li>
+                    <li><code>&lt;tbody&gt;</code> - Table body section</li>
+                    <li><code>&lt;tfoot&gt;</code> - Table footer section</li>
+                    <li><code>&lt;tr&gt;</code> - Table row</li>
+                    <li><code>&lt;th&gt;</code> - Table header cell</li>
+                    <li><code>&lt;td&gt;</code> - Table data cell</li>
+                    <li><code>&lt;caption&gt;</code> - Table caption/title</li>
+                </ul>
+
+                <h3>Complete Table Example</h3>
+                <pre><code>&lt;table&gt;
+    &lt;caption&gt;Student Grades&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Name&lt;/th&gt;
+            &lt;th&gt;Math&lt;/th&gt;
+            &lt;th&gt;Science&lt;/th&gt;
+            &lt;th&gt;English&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Alice&lt;/td&gt;
+            &lt;td&gt;95&lt;/td&gt;
+            &lt;td&gt;88&lt;/td&gt;
+            &lt;td&gt;92&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Bob&lt;/td&gt;
+            &lt;td&gt;87&lt;/td&gt;
+            &lt;td&gt;91&lt;/td&gt;
+            &lt;td&gt;85&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Average&lt;/td&gt;
+            &lt;td&gt;91&lt;/td&gt;
+            &lt;td&gt;89.5&lt;/td&gt;
+            &lt;td&gt;88.5&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+
+                <h3>Cell Spanning</h3>
+                <pre><code>&lt;!-- Colspan: Span across columns --&gt;
+&lt;td colspan="2"&gt;Spans 2 columns&lt;/td&gt;
+
+&lt;!-- Rowspan: Span across rows --&gt;
+&lt;td rowspan="3"&gt;Spans 3 rows&lt;/td&gt;</code></pre>
+
+                <div class="example-box">
+                    <h4>Example with Spanning:</h4>
+                    <table>
+                        <caption>Schedule</caption>
+                        <tr>
+                            <th>Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                        </tr>
+                        <tr>
+                            <td>9:00 AM</td>
+                            <td colspan="2">Team Meeting</td>
+                        </tr>
+                        <tr>
+                            <td>10:00 AM</td>
+                            <td>Project A</td>
+                            <td>Project B</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Table Attributes</h3>
+                <pre><code>&lt;table border="1"&gt;  &lt;!-- Add border (use CSS instead) --&gt;
+&lt;th scope="col"&gt;   &lt;!-- Header for column --&gt;
+&lt;th scope="row"&gt;   &lt;!-- Header for row --&gt;</code></pre>
+            </section>
+
+            <!-- FORMS -->
+            <section id="forms">
+                <h2>📝 8. Forms and Input Elements</h2>
+
+                <h3>Basic Form Structure</h3>
+                <pre><code>&lt;form action="/submit" method="POST"&gt;
+    &lt;!-- Form elements go here --&gt;
+&lt;/form&gt;</code></pre>
+
+                <h4>Form Attributes:</h4>
+                <ul>
+                    <li><code>action</code> - URL where form data is sent</li>
+                    <li><code>method</code> - HTTP method (GET or POST)</li>
+                    <li><code>enctype</code> - Encoding type for file uploads</li>
+                    <li><code>autocomplete</code> - Enable/disable autocomplete</li>
+                    <li><code>novalidate</code> - Disable HTML5 validation</li>
+                </ul>
+
+                <h3>Text Input Types</h3>
+                <pre><code>&lt;!-- Text input --&gt;
+&lt;input type="text" name="username" placeholder="Enter username"&gt;
+
+&lt;!-- Password --&gt;
+&lt;input type="password" name="password" placeholder="Password"&gt;
+
+&lt;!-- Email --&gt;
+&lt;input type="email" name="email" placeholder="email@example.com"&gt;
+
+&lt;!-- Number --&gt;
+&lt;input type="number" name="age" min="0" max="120"&gt;
+
+&lt;!-- URL --&gt;
+&lt;input type="url" name="website" placeholder="https://example.com"&gt;
+
+&lt;!-- Telephone --&gt;
+&lt;input type="tel" name="phone" placeholder="123-456-7890"&gt;
+
+&lt;!-- Search --&gt;
+&lt;input type="search" name="query" placeholder="Search..."&gt;</code></pre>
+
+                <h3>Date and Time Inputs</h3>
+                <pre><code>&lt;input type="date" name="birthday"&gt;
+&lt;input type="time" name="appointment"&gt;
+&lt;input type="datetime-local" name="meeting"&gt;
+&lt;input type="month" name="month"&gt;
+&lt;input type="week" name="week"&gt;</code></pre>
+
+                <h3>Choice Inputs</h3>
+
+                <h4>Radio Buttons (Select One)</h4>
+                <pre><code>&lt;input type="radio" id="male" name="gender" value="male"&gt;
+&lt;label for="male"&gt;Male&lt;/label&gt;
+
+&lt;input type="radio" id="female" name="gender" value="female"&gt;
+&lt;label for="female"&gt;Female&lt;/label&gt;</code></pre>
+
+                <h4>Checkboxes (Select Multiple)</h4>
+                <pre><code>&lt;input type="checkbox" id="html" name="skills" value="html"&gt;
+&lt;label for="html"&gt;HTML&lt;/label&gt;
+
+&lt;input type="checkbox" id="css" name="skills" value="css"&gt;
+&lt;label for="css"&gt;CSS&lt;/label&gt;</code></pre>
+
+                <h4>Select Dropdown</h4>
+                <pre><code>&lt;select name="country"&gt;
+    &lt;option value=""&gt;Select Country&lt;/option&gt;
+    &lt;option value="usa"&gt;United States&lt;/option&gt;
+    &lt;option value="uk"&gt;United Kingdom&lt;/option&gt;
+    &lt;option value="canada"&gt;Canada&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;!-- Grouped options --&gt;
+&lt;select name="food"&gt;
+    &lt;optgroup label="Fruits"&gt;
+        &lt;option&gt;Apple&lt;/option&gt;
+        &lt;option&gt;Orange&lt;/option&gt;
+    &lt;/optgroup&gt;
+    &lt;optgroup label="Vegetables"&gt;
+        &lt;option&gt;Carrot&lt;/option&gt;
+        &lt;option&gt;Broccoli&lt;/option&gt;
+    &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+
+                <h3>Text Areas</h3>
+                <pre><code>&lt;textarea name="message" rows="5" cols="50" placeholder="Your message"&gt;
+&lt;/textarea&gt;</code></pre>
+
+                <h3>File Upload</h3>
+                <pre><code>&lt;input type="file" name="document" accept=".pdf,.doc"&gt;
+
+&lt;!-- Multiple files --&gt;
+&lt;input type="file" name="photos" multiple accept="image/*"&gt;</code></pre>
+
+                <h3>Other Input Types</h3>
+                <pre><code>&lt;!-- Color picker --&gt;
+&lt;input type="color" name="favcolor"&gt;
+
+&lt;!-- Range slider --&gt;
+&lt;input type="range" name="volume" min="0" max="100"&gt;
+
+&lt;!-- Hidden input --&gt;
+&lt;input type="hidden" name="userId" value="12345"&gt;</code></pre>
+
+                <h3>Buttons</h3>
+                <pre><code>&lt;!-- Submit button --&gt;
+&lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+&lt;input type="submit" value="Submit"&gt;
+
+&lt;!-- Reset button --&gt;
+&lt;button type="reset"&gt;Reset Form&lt;/button&gt;
+
+&lt;!-- Regular button --&gt;
+&lt;button type="button"&gt;Click Me&lt;/button&gt;</code></pre>
+
+                <h3>Labels and Fieldsets</h3>
+                <pre><code>&lt;!-- Label for accessibility --&gt;
+&lt;label for="username"&gt;Username:&lt;/label&gt;
+&lt;input type="text" id="username" name="username"&gt;
+
+&lt;!-- Grouping form elements --&gt;
+&lt;fieldset&gt;
+    &lt;legend&gt;Personal Information&lt;/legend&gt;
+    &lt;label for="fname"&gt;First Name:&lt;/label&gt;
+    &lt;input type="text" id="fname" name="fname"&gt;
+    
+    &lt;label for="lname"&gt;Last Name:&lt;/label&gt;
+    &lt;input type="text" id="lname" name="lname"&gt;
+&lt;/fieldset&gt;</code></pre>
+
+                <h3>Input Attributes</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Attribute</th>
+                            <th>Purpose</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>required</code></td>
+                            <td>Field must be filled</td>
+                            <td><code>&lt;input required&gt;</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>placeholder</code></td>
+                            <td>Hint text</td>
+                            <td><code>placeholder="Enter text"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>readonly</code></td>
+                            <td>Cannot be edited</td>
+                            <td><code>&lt;input readonly&gt;</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>disabled</code></td>
+                            <td>Cannot interact</td>
+                            <td><code>&lt;input disabled&gt;</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>maxlength</code></td>
+                            <td>Max characters</td>
+                            <td><code>maxlength="10"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>min</code> / <code>max</code></td>
+                            <td>Min/max values</td>
+                            <td><code>min="0" max="100"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>pattern</code></td>
+                            <td>Regex validation</td>
+                            <td><code>pattern="[0-9]{3}"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>autocomplete</code></td>
+                            <td>Autocomplete behavior</td>
+                            <td><code>autocomplete="off"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>autofocus</code></td>
+                            <td>Auto focus on load</td>
+                            <td><code>&lt;input autofocus&gt;</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Complete Form Example</h3>
+                <div class="example-box">
+                    <h4>Registration Form:</h4>
+                    <pre><code>&lt;form action="/register" method="POST"&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Account Details&lt;/legend&gt;
+        
+        &lt;label for="email"&gt;Email:&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" required&gt;
+        
+        &lt;label for="password"&gt;Password:&lt;/label&gt;
+        &lt;input type="password" id="password" name="password" 
+               required minlength="8"&gt;
+    &lt;/fieldset&gt;
+    
+    &lt;fieldset&gt;
+        &lt;legend&gt;Personal Info&lt;/legend&gt;
+        
+        &lt;label for="name"&gt;Full Name:&lt;/label&gt;
+        &lt;input type="text" id="name" name="name" required&gt;
+        
+        &lt;label for="dob"&gt;Date of Birth:&lt;/label&gt;
+        &lt;input type="date" id="dob" name="dob"&gt;
+    &lt;/fieldset&gt;
+    
+    &lt;label&gt;
+        &lt;input type="checkbox" name="terms" required&gt;
+        I agree to the terms and conditions
+    &lt;/label&gt;
+    
+    &lt;button type="submit"&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+
+                <h3>Datalist (Autocomplete Suggestions)</h3>
+                <pre><code>&lt;input list="browsers" name="browser"&gt;
+&lt;datalist id="browsers"&gt;
+    &lt;option value="Chrome"&gt;
+    &lt;option value="Firefox"&gt;
+    &lt;option value="Safari"&gt;
+    &lt;option value="Edge"&gt;
+&lt;/datalist&gt;</code></pre>
+
+                <div class="interactive-demo">
+                    <h4>Try it yourself:</h4>
+                    <form>
+                        <label for="demo-name">Name:</label>
+                        <input type="text" id="demo-name" placeholder="Enter your name">
+                        <br>
+                        <label for="demo-email">Email:</label>
+                        <input type="email" id="demo-email" placeholder="email@example.com">
+                        <br>
+                        <label for="demo-message">Message:</label>
+                        <textarea id="demo-message" rows="3" placeholder="Your message"></textarea>
+                        <br>
+                        <button type="button">Submit</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SEMANTIC HTML -->
+            <section id="semantic">
+                <h2>🏗️ 9. Semantic HTML</h2>
+
+                <p>Semantic HTML uses tags that describe their content's meaning, improving SEO and accessibility.</p>
+
+                <h3>Layout Elements</h3>
+
+                <h4>Document Structure</h4>
+                <pre><code>&lt;header&gt;
+    &lt;nav&gt;
+        &lt;a href="/"&gt;Home&lt;/a&gt;
+        &lt;a href="/about"&gt;About&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;article&gt;
+        &lt;header&gt;
+            &lt;h1&gt;Article Title&lt;/h1&gt;
+            &lt;time datetime="2025-01-15"&gt;January 15, 2025&lt;/time&gt;
+        &lt;/header&gt;
+        
+        &lt;section&gt;
+            &lt;h2&gt;Section Title&lt;/h2&gt;
+            &lt;p&gt;Content here...&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/article&gt;
+    
+    &lt;aside&gt;
+        &lt;h3&gt;Related Articles&lt;/h3&gt;
+        &lt;!-- Sidebar content --&gt;
+    &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;&copy; 2025 Company Name&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+
+                <h3>Semantic Elements Explained</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;header&gt;</code></td>
+                            <td>Introductory content or navigation</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;nav&gt;</code></td>
+                            <td>Navigation links</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;main&gt;</code></td>
+                            <td>Main content (only one per page)</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;article&gt;</code></td>
+                            <td>Self-contained content (blog post, news article)</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;section&gt;</code></td>
+                            <td>Thematic grouping of content</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;aside&gt;</code></td>
+                            <td>Side content (sidebar, callouts)</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;footer&gt;</code></td>
+                            <td>Footer content</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;figure&gt;</code></td>
+                            <td>Self-contained content like images, diagrams</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;figcaption&gt;</code></td>
+                            <td>Caption for figure</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;details&gt;</code></td>
+                            <td>Disclosure widget (collapsible)</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;summary&gt;</code></td>
+                            <td>Summary for details element</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;mark&gt;</code></td>
+                            <td>Highlighted/marked text</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;time&gt;</code></td>
+                            <td>Date/time</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Details and Summary (Collapsible Content)</h3>
+                <pre><code>&lt;details&gt;
+    &lt;summary&gt;Click to expand&lt;/summary&gt;
+    &lt;p&gt;This content is hidden until you click the summary.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+
+                <div class="demo">
+                    <details>
+                        <summary>Click to expand</summary>
+                        <p>This content is hidden until you click the summary.</p>
+                    </details>
+                </div>
+
+                <h3>Time Element</h3>
+                <pre><code>&lt;time datetime="2025-01-15T14:30"&gt;January 15, 2025 at 2:30 PM&lt;/time&gt;</code></pre>
+
+                <h3>Non-Semantic vs Semantic</h3>
+                <div class="example-box">
+                    <h4>❌ Non-Semantic (Avoid):</h4>
+                    <pre><code>&lt;div class="header"&gt;...&lt;/div&gt;
+&lt;div class="nav"&gt;...&lt;/div&gt;
+&lt;div class="main"&gt;...&lt;/div&gt;
+&lt;div class="footer"&gt;...&lt;/div&gt;</code></pre>
+
+                    <h4>✅ Semantic (Preferred):</h4>
+                    <pre><code>&lt;header&gt;...&lt;/header&gt;
+&lt;nav&gt;...&lt;/nav&gt;
+&lt;main&gt;...&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</code></pre>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Why Semantic HTML?</strong>
+                    <ul>
+                        <li>Better SEO (search engines understand content)</li>
+                        <li>Improved accessibility (screen readers)</li>
+                        <li>Easier to maintain and read</li>
+                        <li>Required for modern frameworks</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- MEDIA -->
+            <section id="media">
+                <h2>🎬 10. Media Elements</h2>
+
+                <h3>Audio</h3>
+                <pre><code>&lt;audio controls&gt;
+    &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+    &lt;source src="audio.ogg" type="audio/ogg"&gt;
+    Your browser doesn't support audio.
+&lt;/audio&gt;
+
+&lt;!-- Audio attributes --&gt;
+&lt;audio controls autoplay loop muted&gt;
+    &lt;source src="sound.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;</code></pre>
+
+                <h4>Audio Attributes:</h4>
+                <ul>
+                    <li><code>controls</code> - Show playback controls</li>
+                    <li><code>autoplay</code> - Auto-play on load (often blocked)</li>
+                    <li><code>loop</code> - Loop the audio</li>
+                    <li><code>muted</code> - Start muted</li>
+                    <li><code>preload</code> - How to load: auto, metadata, none</li>
+                </ul>
+
+                <h3>Video</h3>
+                <pre><code>&lt;video width="640" height="360" controls&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    &lt;source src="video.webm" type="video/webm"&gt;
+    &lt;track src="subtitles.vtt" kind="subtitles" srclang="en" label="English"&gt;
+    Your browser doesn't support video.
+&lt;/video&gt;</code></pre>
+
+                <h4>Video Attributes:</h4>
+                <ul>
+                    <li><code>controls</code> - Show controls</li>
+                    <li><code>autoplay</code> - Auto-play</li>
+                    <li><code>loop</code> - Loop video</li>
+                    <li><code>muted</code> - Start muted</li>
+                    <li><code>poster</code> - Thumbnail image before playing</li>
+                    <li><code>width</code> / <code>height</code> - Dimensions</li>
+                </ul>
+
+                <h3>Video with Poster</h3>
+                <pre><code>&lt;video controls poster="thumbnail.jpg"&gt;
+    &lt;source src="movie.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+
+                <h3>Iframe (Embedding Content)</h3>
+                <pre><code>&lt;!-- YouTube video --&gt;
+&lt;iframe width="560" height="315" 
+    src="https://www.youtube.com/embed/VIDEO_ID"
+    title="YouTube video"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media"
+    allowfullscreen&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Google Maps --&gt;
+&lt;iframe src="https://maps.google.com/..."
+    width="600" height="450"
+    style="border:0;"
+    loading="lazy"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- External webpage --&gt;
+&lt;iframe src="https://example.com" width="800" height="600"&gt;
+&lt;/iframe&gt;</code></pre>
+
+                <div class="warning">
+                    <strong>⚠️ Security:</strong> Be careful with iframes from untrusted sources. Use the <code>sandbox</code> attribute for additional security.
+                </div>
+
+                <h3>Canvas (Graphics)</h3>
+                <pre><code>&lt;canvas id="myCanvas" width="400" height="200"&gt;
+    Your browser doesn't support canvas.
+&lt;/canvas&gt;
+
+&lt;script&gt;
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = 'blue';
+    ctx.fillRect(10, 10, 100, 50);
+&lt;/script&gt;</code></pre>
+            </section>
+
+            <!-- ADVANCED -->
+            <section id="advanced">
+                <h2>🚀 11. Advanced HTML Concepts</h2>
+
+                <h3>Meta Tags (Important for SEO)</h3>
+                <pre><code>&lt;head&gt;
+    &lt;!-- Character encoding --&gt;
+    &lt;meta charset="UTF-8"&gt;
+    
+    &lt;!-- Responsive design --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    
+    &lt;!-- SEO --&gt;
+    &lt;meta name="description" content="Page description for search engines"&gt;
+    &lt;meta name="keywords" content="html, tutorial, learning"&gt;
+    &lt;meta name="author" content="Your Name"&gt;
+    
+    &lt;!-- Social Media (Open Graph) --&gt;
+    &lt;meta property="og:title" content="Page Title"&gt;
+    &lt;meta property="og:description" content="Description"&gt;
+    &lt;meta property="og:image" content="image.jpg"&gt;
+    &lt;meta property="og:url" content="https://example.com"&gt;
+    
+    &lt;!-- Twitter Cards --&gt;
+    &lt;meta name="twitter:card" content="summary_large_image"&gt;
+    &lt;meta name="twitter:title" content="Page Title"&gt;
+    
+    &lt;!-- Robots --&gt;
+    &lt;meta name="robots" content="index, follow"&gt;
+&lt;/head&gt;</code></pre>
+
+                <h3>Data Attributes</h3>
+                <p>Custom attributes that start with <code>data-</code> to store extra information:</p>
+                <pre><code>&lt;div data-user-id="123" data-role="admin"&gt;User Info&lt;/div&gt;
+
+&lt;button data-action="delete" data-item-id="456"&gt;Delete&lt;/button&gt;
+
+&lt;script&gt;
+    const div = document.querySelector('div');
+    console.log(div.dataset.userId);    // "123"
+    console.log(div.dataset.role);      // "admin"
+&lt;/script&gt;</code></pre>
+
+                <h3>Entities (Special Characters)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Character</th>
+                            <th>Entity Name</th>
+                            <th>Entity Number</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>&lt;</td>
+                            <td><code>&amp;lt;</code></td>
+                            <td><code>&amp;#60;</code></td>
+                        </tr>
+                        <tr>
+                            <td>&gt;</td>
+                            <td><code>&amp;gt;</code></td>
+                            <td><code>&amp;#62;</code></td>
+                        </tr>
+                        <tr>
+                            <td>&amp;</td>
+                            <td><code>&amp;amp;</code></td>
+                            <td><code>&amp;#38;</code></td>
+                        </tr>
+                        <tr>
+                            <td>&quot;</td>
+                            <td><code>&amp;quot;</code></td>
+                            <td><code>&amp;#34;</code></td>
+                        </tr>
+                        <tr>
+                            <td>&copy;</td>
+                            <td><code>&amp;copy;</code></td>
+                            <td><code>&amp;#169;</code></td>
+                        </tr>
+                        <tr>
+                            <td>&reg;</td>
+                            <td><code>&amp;reg;</code></td>
+                            <td><code>&amp;#174;</code></td>
+                        </tr>
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td><code>&amp;nbsp;</code></td>
+                            <td><code>&amp;#160;</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Accessibility (ARIA)</h3>
+                <pre><code>&lt;!-- Roles --&gt;
+&lt;div role="navigation"&gt;...&lt;/div&gt;
+&lt;div role="main"&gt;...&lt;/div&gt;
+
+&lt;!-- Labels --&gt;
+&lt;button aria-label="Close dialog"&gt;X&lt;/button&gt;
+
+&lt;!-- Descriptions --&gt;
+&lt;button aria-describedby="help-text"&gt;Submit&lt;/button&gt;
+&lt;span id="help-text"&gt;This will submit the form&lt;/span&gt;
+
+&lt;!-- States --&gt;
+&lt;button aria-pressed="true"&gt;Toggle&lt;/button&gt;
+&lt;div aria-expanded="false"&gt;...&lt;/div&gt;
+&lt;input aria-invalid="true"&gt;</code></pre>
+
+                <h3>Template Tag</h3>
+                <p>Content that won't be rendered initially but can be cloned with JavaScript:</p>
+                <pre><code>&lt;template id="card-template"&gt;
+    &lt;div class="card"&gt;
+        &lt;h3&gt;&lt;/h3&gt;
+        &lt;p&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+
+                <h3>Script and Noscript</h3>
+                <pre><code>&lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;script src="module.js" type="module"&gt;&lt;/script&gt;
+&lt;script async src="analytics.js"&gt;&lt;/script&gt;
+&lt;script defer src="app.js"&gt;&lt;/script&gt;
+
+&lt;noscript&gt;
+    &lt;p&gt;JavaScript is required for this site.&lt;/p&gt;
+&lt;/noscript&gt;</code></pre>
+
+                <h4>Script Attributes:</h4>
+                <ul>
+                    <li><code>async</code> - Load script asynchronously</li>
+                    <li><code>defer</code> - Execute after page load</li>
+                    <li><code>type="module"</code> - ES6 module</li>
+                </ul>
+
+                <h3>Linking External Resources</h3>
+                <pre><code>&lt;!-- CSS --&gt;
+&lt;link rel="stylesheet" href="styles.css"&gt;
+
+&lt;!-- Favicon --&gt;
+&lt;link rel="icon" href="favicon.ico"&gt;
+&lt;link rel="icon" type="image/png" href="icon.png"&gt;
+
+&lt;!-- Fonts --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Roboto" rel="stylesheet"&gt;
+
+&lt;!-- Preload resources --&gt;
+&lt;link rel="preload" href="important.css" as="style"&gt;
+&lt;link rel="prefetch" href="next-page.html"&gt;</code></pre>
+
+                <h3>Container Elements</h3>
+
+                <h4>Div (Generic Block Container)</h4>
+                <pre><code>&lt;div class="container"&gt;
+    &lt;!-- Block-level content --&gt;
+&lt;/div&gt;</code></pre>
+
+                <h4>Span (Generic Inline Container)</h4>
+                <pre><code>&lt;p&gt;This is &lt;span class="highlight"&gt;important&lt;/span&gt; text.&lt;/p&gt;</code></pre>
+
+                <div class="note">
+                    <strong>💡 Remember:</strong> Use semantic elements when possible. Use <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> only when no semantic element fits.
+                </div>
+
+                <h3>HTML Best Practices</h3>
+
+                <div class="grid">
+                    <div class="card">
+                        <h4>✅ Do's</h4>
+                        <ul>
+                            <li>Use semantic HTML</li>
+                            <li>Always include alt text for images</li>
+                            <li>Use proper heading hierarchy</li>
+                            <li>Validate your HTML</li>
+                            <li>Keep code indented and organized</li>
+                            <li>Use meaningful class/id names</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>❌ Don'ts</h4>
+                        <ul>
+                            <li>Don't skip heading levels</li>
+                            <li>Don't use tables for layout</li>
+                            <li>Don't use inline styles everywhere</li>
+                            <li>Don't ignore accessibility</li>
+                            <li>Don't use deprecated tags</li>
+                            <li>Don't forget closing tags</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>HTML5 Features Important for React/Modern Frameworks</h3>
+
+                <h4>1. Custom Data Attributes</h4>
+                <pre><code>&lt;div data-component="header" data-state="active"&gt;&lt;/div&gt;</code></pre>
+
+                <h4>2. Semantic Structure</h4>
+                <p>React and other frameworks heavily rely on semantic HTML for component structure.</p>
+
+                <h4>3. Form Validation</h4>
+                <pre><code>&lt;input type="email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"&gt;</code></pre>
+
+                <h4>4. Modern Input Types</h4>
+                <p>All the HTML5 input types (date, color, range, etc.) work seamlessly with React controlled components.</p>
+
+                <h4>5. SVG Integration</h4>
+                <p>Understanding SVG in HTML is crucial for icon systems in modern frameworks.</p>
+
+                <h3>Preparing for React and Modern Frameworks</h3>
+
+                <div class="tip">
+                    <strong>What to focus on for React:</strong>
+                    <ul>
+                        <li><strong>JSX similarity:</strong> React uses JSX which looks like HTML but with minor differences (className instead of class, htmlFor instead of for)</li>
+                        <li><strong>Component thinking:</strong> Think of HTML sections as reusable components</li>
+                        <li><strong>Semantic structure:</strong> Essential for component organization</li>
+                        <li><strong>Forms:</strong> Understanding HTML forms is crucial for controlled components</li>
+                        <li><strong>Attributes:</strong> All HTML attributes you learned translate to React props</li>
+                        <li><strong>Events:</strong> HTML event attributes (onclick) become React events (onClick)</li>
+                    </ul>
+                </div>
+
+                <h3>Performance Optimization</h3>
+                <pre><code>&lt;!-- Lazy load images --&gt;
+&lt;img src="image.jpg" loading="lazy" alt="Description"&gt;
+
+&lt;!-- Async/defer scripts --&gt;
+&lt;script src="analytics.js" async&gt;&lt;/script&gt;
+&lt;script src="app.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- Preload critical resources --&gt;
+&lt;link rel="preload" href="font.woff2" as="font" crossorigin&gt;
+
+&lt;!-- DNS prefetch --&gt;
+&lt;link rel="dns-prefetch" href="https://api.example.com"&gt;</code></pre>
+
+                <h3>Validation and Debugging</h3>
+                <div class="note">
+                    <strong>Tools to use:</strong>
+                    <ul>
+                        <li><strong>W3C Validator:</strong> https://validator.w3.org/</li>
+                        <li><strong>Browser DevTools:</strong> Inspect element, Console for errors</li>
+                        <li><strong>Lighthouse:</strong> Built into Chrome DevTools for performance and accessibility</li>
+                        <li><strong>WAVE:</strong> Web accessibility evaluation tool</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- COMPLETE EXAMPLE -->
+            <section>
+                <h2>🎓 12. Complete Website Example</h2>
+                <p>Here's a complete, well-structured HTML page putting everything together:</p>
+
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="A complete HTML5 website example"&gt;
+    &lt;meta name="author" content="Your Name"&gt;
+    &lt;title&gt;Complete HTML Website&lt;/title&gt;
+    &lt;link rel="icon" href="favicon.ico"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+        &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;section id="home"&gt;
+            &lt;h2&gt;Home&lt;/h2&gt;
+            &lt;p&gt;Welcome to our amazing website!&lt;/p&gt;
+            &lt;img src="hero.jpg" alt="Hero image" loading="lazy"&gt;
+        &lt;/section&gt;
+
+        &lt;section id="about"&gt;
+            &lt;h2&gt;About Us&lt;/h2&gt;
+            &lt;article&gt;
+                &lt;h3&gt;Our Story&lt;/h3&gt;
+                &lt;p&gt;Founded in 2025, we've been serving customers...&lt;/p&gt;
+            &lt;/article&gt;
+        &lt;/section&gt;
+
+        &lt;section id="services"&gt;
+            &lt;h2&gt;Our Services&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Web Development&lt;/li&gt;
+                &lt;li&gt;Mobile Apps&lt;/li&gt;
+                &lt;li&gt;Consulting&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+
+        &lt;section id="contact"&gt;
+            &lt;h2&gt;Contact Us&lt;/h2&gt;
+            &lt;form action="/submit" method="POST"&gt;
+                &lt;label for="name"&gt;Name:&lt;/label&gt;
+                &lt;input type="text" id="name" name="name" required&gt;
+
+                &lt;label for="email"&gt;Email:&lt;/label&gt;
+                &lt;input type="email" id="email" name="email" required&gt;
+
+                &lt;label for="message"&gt;Message:&lt;/label&gt;
+                &lt;textarea id="message" name="message" rows="5"&gt;&lt;/textarea&gt;
+
+                &lt;button type="submit"&gt;Send Message&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2025 Your Company. All rights reserved.&lt;/p&gt;
+        &lt;nav&gt;
+            &lt;a href="/privacy"&gt;Privacy Policy&lt;/a&gt;
+            &lt;a href="/terms"&gt;Terms of Service&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </section>
+
+            <!-- NEXT STEPS -->
+            <section>
+                <h2>🎯 13. Next Steps</h2>
+
+                <h3>After Mastering HTML, Learn:</h3>
+
+                <div class="grid">
+                    <div class="card">
+                        <h4>1. CSS (Styling)</h4>
+                        <p>Make your HTML look beautiful with colors, layouts, animations</p>
+                        <ul>
+                            <li>Selectors and properties</li>
+                            <li>Flexbox and Grid</li>
+                            <li>Responsive design</li>
+                            <li>Animations</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>2. JavaScript (Interactivity)</h4>
+                        <p>Add dynamic behavior to your websites</p>
+                        <ul>
+                            <li>DOM manipulation</li>
+                            <li>Event handling</li>
+                            <li>APIs and AJAX</li>
+                            <li>ES6+ features</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>3. React (Framework)</h4>
+                        <p>Build modern, complex web applications</p>
+                        <ul>
+                            <li>Components</li>
+                            <li>State management</li>
+                            <li>Hooks</li>
+                            <li>Routing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Practice Projects</h3>
+                <ol>
+                    <li><strong>Portfolio Website:</strong> Showcase your work</li>
+                    <li><strong>Blog Layout:</strong> Article listings, navigation</li>
+                    <li><strong>Form Collection:</strong> Various form types</li>
+                    <li><strong>Product Landing Page:</strong> Marketing page with features</li>
+                    <li><strong>Documentation Site:</strong> Multi-page technical docs</li>
+                </ol>
+
+                <h3>Resources for Continued Learning</h3>
+                <ul>
+                    <li><strong>MDN Web Docs:</strong> https://developer.mozilla.org/</li>
+                    <li><strong>W3Schools:</strong> https://www.w3schools.com/</li>
+                    <li><strong>HTML Validator:</strong> https://validator.w3.org/</li>
+                    <li><strong>Can I Use:</strong> https://caniuse.com/ (Browser compatibility)</li>
+                </ul>
+            </section>
+
+            <!-- CHEAT SHEET -->
+            <section>
+                <h2>📄 14. Quick Reference Cheat Sheet</h2>
+
+                <h3>Basic Structure</h3>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Title&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    Content
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                <h3>Common Tags Quick List</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Tags</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Text</strong></td>
+                            <td>h1-h6, p, strong, em, br, hr</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lists</strong></td>
+                            <td>ul, ol, li, dl, dt, dd</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Links/Media</strong></td>
+                            <td>a, img, video, audio, iframe</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tables</strong></td>
+                            <td>table, thead, tbody, tr, th, td</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Forms</strong></td>
+                            <td>form, input, textarea, select, button, label</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Semantic</strong></td>
+                            <td>header, nav, main, article, section, aside, footer</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Container</strong></td>
+                            <td>div, span</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Important Attributes</h3>
+                <ul>
+                    <li><code>class</code> - CSS styling class</li>
+                    <li><code>id</code> - Unique identifier</li>
+                    <li><code>href</code> - Link destination</li>
+                    <li><code>src</code> - Resource source</li>
+                    <li><code>alt</code> - Alternative text</li>
+                    <li><code>title</code> - Tooltip text</li>
+                    <li><code>style</code> - Inline CSS</li>
+                    <li><code>data-*</code> - Custom data</li>
+                </ul>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>🎓 You've completed the comprehensive HTML guide!</p>
+            <p>Keep practicing and building projects. The best way to learn is by doing.</p>
+            <p>&copy; 2025 HTML Learning Guide</p>
+            <p>Made with ❤️ by <a href="https://linkedin.com/in/snehanofficial" target="_blank">Snehan S</a></p>
+        </footer>
+    </div>
+</body>
+</html>
